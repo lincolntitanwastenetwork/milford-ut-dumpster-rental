@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://milford-dumpster-rental.pages.dev/sitemap.xml
+Sitemap: https://dumpsterrentalmilfordut.com/sitemap.xml

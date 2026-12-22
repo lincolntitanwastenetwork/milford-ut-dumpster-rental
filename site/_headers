@@ -22,3 +22,17 @@
 /favicon.svg
   ! Cache-Control
   Cache-Control: public, max-age=604800
+
+/llms.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+# Keep pages.dev and preview hosts out of search indexes.
+# These host-specific rules do not apply to https://dumpsterrentalmilfordut.com.
+# Staging and branch previews stay reachable; they are only marked noindex.
+# Do not add a pages.dev -> custom-domain redirect until the custom domain is live.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

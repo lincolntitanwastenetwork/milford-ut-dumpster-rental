@@ -4,10 +4,10 @@ This repository is a plain static website. There is no framework and no build st
 
 ## Canonical base URL
 
-The placeholder host is:
+The production host is:
 
 ```text
-https://milford-dumpster-rental.pages.dev
+https://dumpsterrentalmilfordut.com
 ```
 
 It appears in:
@@ -15,9 +15,10 @@ It appears in:
 - every HTML canonical tag, Open Graph URL, Twitter URL, and JSON-LD `url` / `@id`
 - `site/sitemap.xml`
 - `site/robots.txt`
+- `site/llms.txt`
 - the HTML comment `CANONICAL_BASE` near the top of each page
 
-To swap the host, search and replace that exact origin across `site/`. Keep the trailing-slash URL style (`/faq/`, `/quote/`, and so on).
+To swap the host later, search and replace that exact origin across `site/` and this playbook. Keep the trailing-slash URL style (`/faq/`, `/quote/`, and so on). Do not put the `pages.dev` host back into canonical tags.
 
 ## Page structure
 
@@ -47,6 +48,7 @@ Shared assets:
 - `site/assets/og-image.png`
 - `site/sitemap.xml`
 - `site/robots.txt`
+- `site/llms.txt`
 - `site/_headers`
 - `site/_redirects`
 
@@ -127,11 +129,30 @@ Until that work is done, treat the confirmation as a front-end demo only.
 
 ## Headers and redirects
 
-`site/_headers` sets security headers (frame denial, content-type sniffing protection, referrer policy, permissions policy, and a same-origin CSP) plus cache rules. HTML is revalidated. CSS and JS cache for a day. The favicon and OG image cache for a week.
+`site/_headers` sets security headers (frame denial, content-type sniffing protection, referrer policy, permissions policy, and a same-origin CSP) plus cache rules. HTML is revalidated. CSS and JS cache for a day. The favicon and OG image cache for a week. `llms.txt` caches for a day.
 
 JSON-LD is inline, so the CSP allows `'unsafe-inline'` for scripts. Page JavaScript itself is in external files.
 
 `site/_redirects` maps a few short or `.html` paths to the canonical folder URLs.
+
+### pages.dev hosts
+
+Cloudflare Pages `_headers` supports host-specific absolute URL rules. The file marks these hosts `X-Robots-Tag: noindex`:
+
+```text
+https://:project.pages.dev/*
+https://:version.:project.pages.dev/*
+```
+
+That covers the project `*.pages.dev` hostname and hash or branch preview hosts. The custom domain `https://dumpsterrentalmilfordut.com` is not matched, so it stays indexable.
+
+This does not take the staging preview offline. People can still open the `pages.dev` URL. Search engines are asked not to index it.
+
+Do not add a `pages.dev` to custom-domain redirect until `https://dumpsterrentalmilfordut.com` is live. A redirect before DNS is ready would break the current staging preview. After the custom domain works, a redirect is optional; the noindex headers already keep `pages.dev` out of search results.
+
+## llms.txt
+
+`site/llms.txt` follows the llms.txt convention: site name, a short summary, and key pages with absolute URLs on `https://dumpsterrentalmilfordut.com`. Keep the same copy rules as the HTML pages: singular **dumpster rental**, no prices, no ratings, no phone number, and no speed or hours claims.
 
 ## How to clone this template for another town
 
@@ -139,7 +160,7 @@ JSON-LD is inline, so the CSP allows `'unsafe-inline'` for scripts. Page JavaScr
 2. Replace the business name `Milford Dumpster Rental` with the new brand.
 3. Replace Milford, Beaver County, Utah, and nearby town names in titles, headings, body copy, FAQ answers, schema `areaServed`, and the footer.
 4. Update ZIP examples and factual geography. Do not invent offices, phones, or addresses.
-5. Swap the canonical base URL as described above.
+5. Swap the canonical base URL as described above, including `site/llms.txt`.
 6. Recolor `site/css/styles.css` if the new brand needs a different palette. Keep contrast high.
 7. Recreate `site/assets/og-image.png` so the share image shows the new town and brand.
 8. Keep the singular **dumpster rental** rule and the forbidden-claim list.
