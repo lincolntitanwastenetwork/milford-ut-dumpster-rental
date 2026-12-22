@@ -490,6 +490,7 @@ a:hover {
 }
 
 .form-card {
+  position: relative;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -570,6 +571,18 @@ textarea[aria-invalid="true"] {
 
 .message-field {
   margin-top: 0.95rem;
+}
+
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.turnstile-wrap {
+  margin-top: 1rem;
 }
 
 .form-submit {

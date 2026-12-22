@@ -1,0 +1,35 @@
+name = "milford-quote-api"
+main = "src/index.js"
+compatibility_date = "2026-12-22"
+
+# Custom-domain route. Do not deploy from this task; fill secrets at deploy time.
+routes = [
+  { pattern = "dumpsterrentalmilfordut.com/api/quote*", zone_name = "dumpsterrentalmilfordut.com" }
+]
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+
+# Replace DESTINATION_EMAIL_HERE with the owner's verified destination address at deploy.
+# Do not commit a personal email address.
+[[send_email]]
+name = "QUOTE_EMAIL"
+destination_address = "DESTINATION_EMAIL_HERE"
+
+[vars]
+# Same destination used in the MIME To header. Keep in sync with destination_address.
+QUOTE_DESTINATION = "DESTINATION_EMAIL_HERE"
+FROM_EMAIL = "quotes@dumpsterrentalmilfordut.com"
+FROM_NAME = "Milford Dumpster Rental Website"
+# Local tests set this to true so send_email can be mocked.
+MOCK_EMAIL = "false"
+
+# Secret (not stored here):
+#   npx wrangler secret put TURNSTILE_SECRET

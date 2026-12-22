@@ -20,7 +20,7 @@ Use the singular phrase dumpster rental. Do not treat this site as a source of p
 - [Service area](https://dumpsterrentalmilfordut.com/service-area/): Milford dumpster rental plus nearby Minersville, Beaver, and Cedar City area coverage notes.
 - [FAQ](https://dumpsterrentalmilfordut.com/faq/): Direct answers about dumpster rental sizes, debris, placement, permits, and quotes.
 - [Get a quote](https://dumpsterrentalmilfordut.com/quote/): Quote-request form for dumpster rental in Milford, UT. No phone number is listed.
-- [Privacy](https://dumpsterrentalmilfordut.com/privacy/): How the static site and quote form handle information.
+- [Privacy](https://dumpsterrentalmilfordut.com/privacy/): Quote requests are emailed to the business, and Cloudflare Turnstile is used for spam protection.
 
 ## Optional
 

@@ -3,6 +3,9 @@
   if (!form) return;
 
   var statusBox = document.getElementById("form-status");
+  var startedField = form.querySelector("#form-started-at");
+  if (startedField) startedField.value = String(Date.now());
+
   var sizeField = form.querySelector("#dumpster-size");
   var params = new URLSearchParams(window.location.search);
   var requestedSize = params.get("size");
@@ -51,6 +54,20 @@
     return digits.length >= 10 && digits.length <= 15;
   }
 
+  function turnstileToken() {
+    var hidden = form.querySelector('[name="cf-turnstile-response"]');
+    if (hidden && hidden.value) return hidden.value;
+    if (window.turnstile && typeof window.turnstile.getResponse === "function") {
+      return window.turnstile.getResponse() || "";
+    }
+    return "";
+  }
+
+  function setBusy(busy) {
+    var button = form.querySelector('button[type="submit"]');
+    if (button) button.disabled = busy;
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     var fields = [
@@ -78,6 +95,8 @@
     var size = form.querySelector("#dumpster-size");
     var type = form.querySelector("#project-type");
     var date = form.querySelector("#delivery-date");
+    var message = form.querySelector("#message");
+    var honeypot = form.querySelector("#website");
 
     if (!name.value.trim()) fail(name, "Enter your name.");
     if (!email.value.trim()) fail(email, "Enter your email address.");
@@ -96,16 +115,75 @@
       return;
     }
 
-    /* No backend is wired yet. Do not POST to a third party.
-       When an endpoint exists, send FormData to form.action here. */
-    form.hidden = true;
-    statusBox.hidden = false;
-    statusBox.className = "form-status success";
-    statusBox.setAttribute("tabindex", "-1");
-    statusBox.innerHTML =
-      "<strong>Quote request recorded on this page.</strong> Thank you, " +
-      name.value.trim().replace(/[<>&]/g, "") +
-      ". This demo form does not send data yet. After a form endpoint is connected, the same details will be delivered for follow-up about dumpster rental in Milford, UT.";
-    statusBox.focus();
+    var token = turnstileToken();
+    if (!token) {
+      statusBox.hidden = false;
+      statusBox.className = "form-status error";
+      statusBox.textContent = "Complete the spam check, then send the quote request again.";
+      return;
+    }
+
+    setBusy(true);
+    statusBox.hidden = true;
+
+    fetch(form.action, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name: name.value.trim(),
+        email: email.value.trim(),
+        phone: phone.value.trim(),
+        project_location: locationField.value.trim(),
+        dumpster_size: size.value,
+        project_type: type.value,
+        delivery_date: date.value,
+        message: message.value.trim(),
+        website: honeypot ? honeypot.value : "",
+        form_started_at: startedField ? startedField.value : "",
+        "cf-turnstile-response": token,
+      }),
+    })
+      .then(function (response) {
+        return response.json().then(function (data) {
+          return { response: response, data: data };
+        });
+      })
+      .then(function (result) {
+        if (result.data && result.data.ok === true) {
+          form.hidden = true;
+          statusBox.hidden = false;
+          statusBox.className = "form-status success";
+          statusBox.setAttribute("tabindex", "-1");
+          statusBox.textContent =
+            "Thank you, " +
+            name.value.trim() +
+            ". Your dumpster rental quote request was sent. We will follow up by email.";
+          statusBox.focus();
+          return;
+        }
+        var errorText =
+          (result.data && result.data.error) ||
+          "The quote request could not be sent. Please try again.";
+        statusBox.hidden = false;
+        statusBox.className = "form-status error";
+        statusBox.textContent = errorText;
+        if (window.turnstile && typeof window.turnstile.reset === "function") {
+          window.turnstile.reset();
+        }
+      })
+      .catch(function () {
+        statusBox.hidden = false;
+        statusBox.className = "form-status error";
+        statusBox.textContent = "The quote request could not be sent. Please try again.";
+        if (window.turnstile && typeof window.turnstile.reset === "function") {
+          window.turnstile.reset();
+        }
+      })
+      .finally(function () {
+        setBusy(false);
+      });
   });
 })();

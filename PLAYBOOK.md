@@ -107,31 +107,65 @@ The form lives at `site/quote/index.html`. Fields:
 - delivery date
 - message
 
-`site/js/quote.js` validates in the browser and shows a confirmation. It does **not** send data anywhere.
+`site/js/quote.js` validates in the browser, then POSTs JSON to `/api/quote`. Success is shown only when the Worker returns `{ "ok": true }`.
 
-The form `action` is a placeholder:
+The form posts to the standalone Worker in `worker/`, not a Pages Function. Pages Functions cannot use the `send_email` binding.
+
+Hidden anti-spam fields:
+
+- `website` honeypot
+- `form_started_at` timestamp
+- Cloudflare Turnstile widget
+
+The Turnstile site key lives in one place:
 
 ```html
-<form id="quote-form" action="/api/quote" method="post" novalidate>
+<div class="cf-turnstile" data-sitekey="TURNSTILE_SITE_KEY_HERE" data-theme="light"></div>
 ```
 
-A comment above the form marks this placeholder.
+Replace `TURNSTILE_SITE_KEY_HERE` at deploy. For local widget checks only, you can temporarily use the documented always-pass test sitekey `1x00000000000000000000AA`. Do not commit a production secret.
 
-### Wire the form later
+### Deploy the quote Worker
 
-1. Add a first-party handler. On Cloudflare Pages, that is usually a Pages Function at `site/functions/api/quote.js` (the `functions` directory sits beside the uploaded assets, or in the project root depending on the Pages setup). The function should accept `POST`, validate the same fields, and store or email the request through a binding you control.
-2. Keep `action="/api/quote"` if the function uses that path, or change the action to the real first-party URL.
-3. Update `site/js/quote.js` so a valid submit sends `FormData` or JSON to `form.action` instead of only showing the local confirmation.
-4. Update `site/privacy/index.html` to describe what is stored, who can read it, and how long it is kept.
-5. Leave third-party form collectors unused unless the privacy page is rewritten first.
+Do these steps only when you are ready to go live. This repository task does not deploy, merge, or change DNS.
 
-Until that work is done, treat the confirmation as a front-end demo only.
+1. Verify the owner Gmail address as a Cloudflare Email Service destination address.
+2. Onboard `dumpsterrentalmilfordut.com` for Email Sending so `quotes@dumpsterrentalmilfordut.com` can send.
+3. Create a Turnstile widget for the production host. Keep the site key and secret out of git.
+4. In `worker/wrangler.toml`, replace both `DESTINATION_EMAIL_HERE` values (`send_email.destination_address` and `vars.QUOTE_DESTINATION`) with the verified Gmail address.
+5. In `site/quote/index.html`, replace `TURNSTILE_SITE_KEY_HERE` with the real Turnstile site key.
+6. From `worker/`, install Wrangler and put the Turnstile secret:
+
+```bash
+cd worker
+npm install
+npx wrangler secret put TURNSTILE_SECRET
+npx wrangler deploy
+```
+
+7. Upload `site/` to Cloudflare Pages as before. The Worker route `dumpsterrentalmilfordut.com/api/quote*` must be on the same zone so the quote page can POST to `/api/quote`.
+8. Confirm `site/_headers` still allows `https://challenges.cloudflare.com` in CSP.
+
+Local Worker test, without deploying:
+
+```bash
+cd worker
+npm install
+# worker/.dev.vars is gitignored
+# TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+npx wrangler dev --local --port 8787 --var QUOTE_DESTINATION:quotes-test@example.com --var MOCK_EMAIL:true
+npm test
+```
+
+`MOCK_EMAIL=true` is for local tests only. Leave it `false` in production so the Worker uses the `QUOTE_EMAIL` binding.
+
+Use Turnstile test secrets only for local checks. Production must use the real Turnstile secret.
 
 ## Headers and redirects
 
 `site/_headers` sets security headers (frame denial, content-type sniffing protection, referrer policy, permissions policy, and a same-origin CSP) plus cache rules. HTML is revalidated. CSS and JS cache for a day. The favicon and OG image cache for a week. `llms.txt` caches for a day.
 
-JSON-LD is inline, so the CSP allows `'unsafe-inline'` for scripts. Page JavaScript itself is in external files.
+JSON-LD is inline, so the CSP allows `'unsafe-inline'` for scripts. Page JavaScript itself is in external files. The quote page also loads Cloudflare Turnstile, so CSP allows `https://challenges.cloudflare.com` for `script-src`, `frame-src`, `style-src`, and `connect-src`.
 
 `site/_redirects` maps a few short or `.html` paths to the canonical folder URLs.
 

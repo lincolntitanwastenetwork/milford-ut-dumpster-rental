@@ -8,7 +8,7 @@ Upload **`site/`** to Cloudflare Pages (direct upload). That folder is the compl
 
 The production canonical host is `https://dumpsterrentalmilfordut.com`.
 
-There is no build step.
+There is no build step for the static site. The quote API is a separate Cloudflare Worker in `worker/`. Deploy steps are in `PLAYBOOK.md`.
 
 ## Documentation
 

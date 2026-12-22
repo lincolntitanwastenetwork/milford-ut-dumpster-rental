@@ -1,0 +1,12 @@
+{
+  "name": "milford-quote-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "test": "node --test test/quote.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.54.0"
+  }
+}
