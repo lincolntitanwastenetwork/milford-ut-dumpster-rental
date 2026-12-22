@@ -1,0 +1,38 @@
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' https://challenges.cloudflare.com; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; font-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/css/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/js/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/favicon.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/llms.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+# Keep pages.dev and preview hosts out of search indexes.
+# These host-specific rules do not apply to https://dumpsterrentalmilfordut.com.
+# Staging and branch previews stay reachable; they are only marked noindex.
+# Do not add a pages.dev -> custom-domain redirect until the custom domain is live.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

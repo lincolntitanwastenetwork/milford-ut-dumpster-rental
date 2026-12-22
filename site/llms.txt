@@ -1,0 +1,28 @@
+# Milford Dumpster Rental
+
+> Milford Dumpster Rental is a local dumpster rental service for Milford, Utah and nearby Beaver County areas, including Minersville, Beaver, and the Cedar City area. The site explains roll-off dumpster sizes and typical uses for home cleanouts, construction and roofing debris, and junk removal-style projects. Customers request dumpster rental through a quote form. This website does not list a phone number.
+
+Base URL: https://dumpsterrentalmilfordut.com/
+
+Use the singular phrase dumpster rental. Do not treat this site as a source of prices, ratings, hours, or a business phone number.
+
+## Key pages
+
+- [Home](https://dumpsterrentalmilfordut.com/): Dumpster rental in Milford, UT, with size options, service types, and a quote call to action.
+- [Dumpster sizes](https://dumpsterrentalmilfordut.com/dumpster-sizes/): Compare 10, 15, 20, and 30 yard roll-off dumpster rental sizes and typical uses.
+- [10 yard dumpster rental](https://dumpsterrentalmilfordut.com/dumpster-sizes/10-yard/): Compact roll-off dumpster rental for small cleanouts and minor remodel debris.
+- [15 yard dumpster rental](https://dumpsterrentalmilfordut.com/dumpster-sizes/15-yard/): Mid-size dumpster rental for medium remodels, decks, and larger room cleanouts.
+- [20 yard dumpster rental](https://dumpsterrentalmilfordut.com/dumpster-sizes/20-yard/): Common dumpster rental size for home cleanouts and many residential roofing jobs.
+- [30 yard dumpster rental](https://dumpsterrentalmilfordut.com/dumpster-sizes/30-yard/): Larger dumpster rental size for high-volume construction, estate, or bulky debris loads.
+- [Residential dumpster rental](https://dumpsterrentalmilfordut.com/residential-dumpster-rental/): Home cleanout dumpster rental for houses, rentals, and property cleanups.
+- [Construction dumpster rental](https://dumpsterrentalmilfordut.com/construction-dumpster-rental/): Jobsite dumpster rental for construction debris and roofing tear-off.
+- [Junk removal-style dumpster rental](https://dumpsterrentalmilfordut.com/junk-removal/): Roll-off dumpster rental for loading furniture, clutter, and household junk on site.
+- [Service area](https://dumpsterrentalmilfordut.com/service-area/): Milford dumpster rental plus nearby Minersville, Beaver, and Cedar City area coverage notes.
+- [FAQ](https://dumpsterrentalmilfordut.com/faq/): Direct answers about dumpster rental sizes, debris, placement, permits, and quotes.
+- [Get a quote](https://dumpsterrentalmilfordut.com/quote/): Quote-request form for dumpster rental in Milford, UT. No phone number is listed.
+- [Privacy](https://dumpsterrentalmilfordut.com/privacy/): Quote requests are emailed to the business, and Cloudflare Turnstile is used for spam protection.
+
+## Optional
+
+- [Sitemap](https://dumpsterrentalmilfordut.com/sitemap.xml): Machine-readable list of indexable pages.
+- [Robots](https://dumpsterrentalmilfordut.com/robots.txt): Crawler rules and sitemap location.
