@@ -1,0 +1,10 @@
+# Convenience redirects for older or shortened paths
+/index.html / 301
+/home / 301
+/sizes /dumpster-sizes/ 301
+/sizes/ /dumpster-sizes/ 301
+/faq.html /faq/ 301
+/quote.html /quote/ 301
+/privacy.html /privacy/ 301
+/contact /quote/ 301
+/contact/ /quote/ 301
